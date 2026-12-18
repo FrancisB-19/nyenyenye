@@ -1,1 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>For My Favorite Person ♡</title>
+<style>
+:root{--pink:#d15f8d;--pink2:#e887aa;--soft:#fff0f5;--ink:#795465;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--soft);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+button{font:inherit;cursor:pointer}
+#landing{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px 22px;position:relative;overflow:hidden;background:#fff0f5}
+.landing-inner{width:min(100%,520px);transform:translateY(1vh)}
+#landing h1{font-size:clamp(2rem,7vw,2.8rem);line-height:1.13;color:var(--pink);margin:0 auto 25px;font-weight:700}
+#landing p{font-size:clamp(1.15rem,4.4vw,1.55rem);color:#a47789;margin:0 0 58px}
+.landing-buttons{height:74px;position:relative;display:flex;justify-content:center;align-items:center;gap:14px}
+.pill{border:0;border-radius:999px;padding:18px 40px;background:var(--pink2);color:white;font-family:Arial,sans-serif;font-size:1.25rem;box-shadow:0 5px 15px #d66e9630;min-width:145px}
+#yesBtn{position:absolute;left:50%;transform:translateX(-50%);transition:left .22s ease,top .22s ease}
+#noBtn{display:none;background:#d86e98}
+#mainSite{display:none;max-width:720px;margin:0 auto;padding:28px 18px 48px}
+.card{background:#fff;border-radius:30px;padding:30px 28px;margin:0 0 28px;box-shadow:0 8px 24px #d68aa51c}
+.card h2{font-size:clamp(1.9rem,6vw,2.5rem);color:var(--pink);margin:0 0 22px;line-height:1.15}
+.card .subtitle{font-size:clamp(1.15rem,4vw,1.45rem);line-height:1.45;margin:0 0 34px;color:#765665}
+.memories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.memory{border:0;padding:0;background:#f8dce7;border-radius:23px;overflow:hidden;aspect-ratio:1/1.02;box-shadow:0 3px 10px #8c52601a}
+.memory img{width:100%;height:100%;display:block;object-fit:cover}
+.memory:nth-child(5){grid-column:1/-1;width:calc(50% - 9px);justify-self:center;aspect-ratio:1/1.02}
+.letter-card{padding-bottom:34px}
+.open-letter{border:0;border-radius:999px;padding:17px 30px;background:var(--pink2);color:#fff;font-family:Arial,sans-serif;font-size:1.2rem}
+#letter{display:none;margin-top:25px;padding:24px 20px;border-radius:20px;background:#fff5f8;color:#765665;line-height:1.75;font-size:1.05rem;white-space:pre-line}
+.flowers-card{padding:30px 20px;background:#fff}
+.flower-intro{margin:-8px 0 22px;font-size:1.15rem;line-height:1.5}
+.flower-box{margin:18px 0 24px;background:#120d0a;border-radius:18px;padding:15px 12px 18px;color:#f3dfd6}
+.flower-box h3{font-size:1.25rem;text-align:center;font-weight:400;margin:0 0 12px;color:#f3c4cf}
+.flower-box canvas{display:block;width:100%;max-width:480px;height:auto;margin:auto;image-rendering:pixelated;border-radius:5px}
+.flower-controls{text-align:center;margin-top:12px}
+.flower-controls button{border:0;border-radius:999px;background:#e98a96;color:#2a1014;padding:10px 18px;font-size:1rem}
+.closing{text-align:center;padding:32px 18px 20px;color:var(--pink);font-size:1.45rem;line-height:1.5}
+.closing small{display:block;font-size:1rem;color:#a47789;margin-top:10px}
+#lightbox{display:none;position:fixed;inset:0;background:#160d13eF;z-index:20;align-items:center;justify-content:center;padding:22px}
+#lightbox img{max-width:100%;max-height:86svh;object-fit:contain;border-radius:16px}
+#lightbox button{position:absolute;right:20px;top:20px;border:0;border-radius:50%;width:44px;height:44px;background:white;color:#805268;font-size:1.5rem}
+@media(max-width:420px){.card{padding:25px 20px;border-radius:26px}.memories{gap:13px}.memory{border-radius:18px}.memory:nth-child(5){width:calc(50% - 6.5px)}#landing p{margin-bottom:48px}}
+</style>
+</head>
+<body>
+<section id="landing">
+ <div class="landing-inner">
+  <h1>YOU DON'T LOVE ME ANYMORE? 🥺</h1>
+  <p>Are you sure about that, my love?</p>
+  <div class="landing-buttons" id="buttonArea">
+   <button class="pill" id="yesBtn">YES 😭</button>
+   <button class="pill" id="noBtn">NO ❤️</button>
+  </div>
+ </div>
+</section>
+<main id="mainSite">
+ <section class="card">
+  <h2>📸 Our Memories</h2>
+  <p class="subtitle">Every picture tells a beautiful story.</p>
+  <div class="memories">
+   <button class="memory" aria-label="View memory 1"><img src="images/photo1.jpg" alt="Our memory 1"></button>
+   <button class="memory" aria-label="View memory 2"><img src="images/photo2.jpg" alt="Our memory 2"></button>
+   <button class="memory" aria-label="View memory 3"><img src="images/photo3.jpg" alt="Our memory 3"></button>
+   <button class="memory" aria-label="View memory 4"><img src="images/photo4.jpg" alt="Our memory 4"></button>
+   <button class="memory" aria-label="View memory 5"><img src="images/photo5.jpg" alt="Our memory 5"></button>
+  </div>
+ </section>
+ <section class="card letter-card">
+  <h2>💌 My Letter For You</h2>
+  <p class="subtitle">A little message from my heart.</p>
+  <button class="open-letter" id="openLetter">Open My Letter ♡</button>
+  <div id="letter">To my Bebeb ko, ♡
 
+Happy Monthsary, my love! Thank you for coming into my life and making my ordinary days more special. I'm grateful to have you, and I hope you always remember how much you mean to me.
+
+I know our relationship won't always be perfect. We may have misunderstandings and difficult days, but I hope we continue choosing each other, understanding one another, and fixing things together.
+
+I want you to feel comfortable being yourself with me. You can share your happiness, worries, and random thoughts because I'll always do my best to listen and understand you.
+
+I'm looking forward to creating more memories, sharing more laughs, and experiencing more adventures with you. I may not be perfect, but I'll keep learning how to love and understand you better.
+
+Happy Monthsary, Bebeb ko! Here's to more memories, laughter, and monthsaries together. Thank you for being you. I love you so much! ♡
+
+From your Bebeb ♡</div>
+ </section>
+ <section class="card flowers-card">
+  <h2>🌻 A Little Something For You</h2>
+  <p class="flower-intro">If I could, I'd give you these flowers in person. For now, here's a little virtual bouquet made just for you. ♡</p>
+  <div class="flower-box">
+   <h3>Sunflowers for you</h3>
+   <canvas id="sunCanvas" width="480" height="640" aria-label="Pixel-art bouquet of golden sunflowers"></canvas>
+   <div class="flower-controls"><button id="newSun">Grow another bouquet</button></div>
+  </div>
+  <div class="flower-box">
+   <h3>Roses for you</h3>
+   <canvas id="roseCanvas" width="480" height="640" aria-label="Pixel-art bouquet of pink roses"></canvas>
+   <div class="flower-controls"><button id="newRose">Grow another bouquet</button></div>
+  </div>
+ </section>
+ <div class="closing">Happy Monthsary, Bebeb ko! ♡<small>Here's to more memories together. Made with love ♡</small></div>
+</main>
+<div id="lightbox"><button id="closeLightbox" aria-label="Close">×</button><img src="" alt="Expanded memory"></div>
+<script>
+// Landing interaction: YES moves for five taps; NO appears after the fifth.
+const yesBtn=document.getElementById('yesBtn'),noBtn=document.getElementById('noBtn'),area=document.getElementById('buttonArea');let yesTaps=0;
+function moveYes(){yesTaps++;if(yesTaps>=5){yesBtn.style.display='none';noBtn.style.display='inline-block';return}const w=area.clientWidth,h=area.clientHeight,bw=yesBtn.offsetWidth,bh=yesBtn.offsetHeight;const left=Math.max(bw/2+2,Math.random()*(w-bw)+bw/2);const top=Math.max(0,Math.random()*(h-bh));yesBtn.style.left=left+'px';yesBtn.style.top=top+'px';yesBtn.style.transform='translateX(-50%)'}
+yesBtn.addEventListener('click',moveYes);noBtn.addEventListener('click',()=>{document.getElementById('landing').style.display='none';document.getElementById('mainSite').style.display='block';window.scrollTo(0,0)});
+// Letter reveal
+const letter=document.getElementById('letter');document.getElementById('openLetter').addEventListener('click',()=>{const show=letter.style.display!=='block';letter.style.display=show?'block':'none';document.getElementById('openLetter').textContent=show?'Close My Letter ♡':'Open My Letter ♡'});
+// Photo lightbox
+const lightbox=document.getElementById('lightbox');document.querySelectorAll('.memory img').forEach(img=>img.parentElement.addEventListener('click',()=>{lightbox.querySelector('img').src=img.src;lightbox.style.display='flex'}));document.getElementById('closeLightbox').addEventListener('click',()=>lightbox.style.display='none');lightbox.addEventListener('click',e=>{if(e.target===lightbox)lightbox.style.display='none'});
+// Pixel-art bouquet renderer. Both bouquets share the same dot-grid, kraft wrapper and pink ribbon style.
+const W=96,H=128,CELL=5;const prefersReduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function makeBouquet(canvas,type,seed){const off=document.createElement('canvas');off.width=W;off.height=H;const g=off.getContext('2d');const stat=document.createElement('canvas');stat.width=W*CELL;stat.height=H*CELL;const sv=stat.getContext('2d');const v=canvas.getContext('2d');const r=rng(seed),u=(a,b)=>a+(b-a)*r();g.clearRect(0,0,W,H);
+ const heads=[[48,22],[31,27],[65,27],[22,39],[40,35],[56,35],[74,39],[32,49],[64,49],[48,46]];
+ function leaf(x0,y0,x1,y1,bend){g.fillStyle='#3f7a35';g.strokeStyle='#2a5a26';g.lineWidth=.6;const mx=(x0+x1)/2+bend,my=(y0+y1)/2;g.beginPath();g.moveTo(x0,y0);g.quadraticCurveTo(mx-3,my,x1,y1);g.quadraticCurveTo(mx+3,my,x0,y0);g.fill();g.stroke()}
+ g.lineCap='round';heads.forEach(([x,y])=>{g.strokeStyle='#3a7332';g.lineWidth=2.2;g.beginPath();g.moveTo(48,104);g.quadraticCurveTo(48+(x-48)*.25,78,x+u(-1,1),y+5);g.stroke()});leaf(46,96,18,58,-6);leaf(50,96,78,58,6);leaf(47,96,34,54,-3);leaf(49,96,62,54,3);
+ for(let i=0;i<34;i++){g.fillStyle=r()<.5?'#fff0c2':'#e9dfc4';g.fillRect(Math.round(u(12,84)),Math.round(u(16,58)),1,1)}
+ heads.forEach(([x,y])=>{const rot=(x-48)/48*.35+u(-.12,.12);g.save();g.translate(x+u(-1.5,1.5),y+u(-1.5,1.5));g.rotate(rot);g.scale(u(.88,1.05),u(.88,1.05));if(type==='sun'){const pal=[['#ffe66d','#f5b82e','#d88916'],['#ffdf4f','#f2a900','#c87912'],['#fff08a','#f8c83e','#d9951b']][Math.floor(r()*3)];for(let i=0;i<14;i++){g.save();g.rotate(Math.PI*2/14*i);const grad=g.createLinearGradient(0,-7,0,-18);grad.addColorStop(0,pal[1]);grad.addColorStop(.65,pal[0]);grad.addColorStop(1,pal[2]);g.fillStyle=grad;g.strokeStyle=pal[2];g.lineWidth=.55;g.beginPath();g.ellipse(0,-13,3.1,8,0,0,Math.PI*2);g.fill();g.stroke();g.restore()}g.fillStyle='#70401f';g.strokeStyle='#4c2b18';g.lineWidth=.8;g.beginPath();g.arc(0,0,6.2,0,Math.PI*2);g.fill();g.stroke();g.fillStyle='#d49a42';for(let j=0;j<18;j++){const a=j*2.399,rr=1.2+(j%4)*.9;g.fillRect(Math.cos(a)*rr,Math.sin(a)*rr,1,1)}}else{const shades=[['#ffc1d2','#f080a0','#b83f68'],['#ffd0dc','#ec7093','#a9345a'],['#f6a1ba','#d9517c','#8f294f']][Math.floor(r()*3)];g.fillStyle=shades[2];g.beginPath();g.arc(0,0,12,0,Math.PI*2);g.fill();for(let j=0;j<5;j++){g.beginPath();g.strokeStyle=shades[0];g.lineWidth=2.3-j*.25;g.arc(0,0,10-j*1.7,j*.85,Math.PI*1.7+j*.85);g.stroke()}g.fillStyle=shades[1];g.beginPath();g.arc(0,0,3,0,Math.PI*2);g.fill();g.fillStyle='#ffe0e8';g.fillRect(-1,-1,2,2)}g.restore()});
+ // kraft paper wrapper and pink ribbon, matching the original bouquet
+ let k=g.createLinearGradient(6,50,90,114);k.addColorStop(0,'#b9a07e');k.addColorStop(1,'#6f583d');g.fillStyle=k;g.beginPath();g.moveTo(6,52);g.quadraticCurveTo(20,70,40,112);g.lineTo(58,112);g.quadraticCurveTo(76,70,90,52);g.quadraticCurveTo(70,66,48,68);g.quadraticCurveTo(26,66,6,52);g.fill();g.fillStyle='rgba(255,235,200,.22)';g.beginPath();g.moveTo(48,68);g.lineTo(90,52);g.quadraticCurveTo(76,86,58,112);g.lineTo(50,112);g.closePath();g.fill();g.strokeStyle='#5a452d';g.lineWidth=.8;g.beginPath();g.moveTo(48,68);g.lineTo(50,112);g.stroke();g.fillStyle='#e98a96';g.strokeStyle='#a8404f';g.lineWidth=.7;g.beginPath();g.moveTo(32,93);g.lineTo(64,93);g.lineTo(62,100);g.lineTo(34,100);g.closePath();g.fill();g.stroke();[-1,1].forEach(d=>{g.beginPath();g.ellipse(48+d*10,96,9,5.5,d*.35,0,Math.PI*2);g.fill();g.stroke();g.beginPath();g.moveTo(48,98);g.lineTo(48+d*8,112);g.lineTo(48+d*13,110);g.lineTo(48+d*4,97);g.closePath();g.fill();g.stroke()});g.beginPath();g.ellipse(48,96,3.5,3.5,0,0,Math.PI*2);g.fillStyle='#c9606e';g.fill();g.stroke();
+ const d=g.getImageData(0,0,W,H).data;const bg=sv.createRadialGradient(W*CELL/2,H*CELL*.35,20,W*CELL/2,H*CELL*.4,W*CELL*.8);bg.addColorStop(0,'#2b1d16');bg.addColorStop(1,'#120d0a');sv.fillStyle=bg;sv.fillRect(0,0,stat.width,stat.height);for(let py=0;py<H;py++)for(let px=0;px<W;px++){const i=(py*W+px)*4;if(d[i+3]<110)continue;const q=c=>Math.min(255,Math.round(c/16)*16);sv.fillStyle=`rgb(${q(d[i])},${q(d[i+1])},${q(d[i+2])})`;sv.fillRect(px*CELL,py*CELL,CELL-1,CELL-1)}
+ let bits=Array.from({length:16},()=>({x:r()*W,y:r()*H,vx:(r()-.5)*.12,vy:.05+r()*.12,s:1+Math.floor(r()*2),c:type==='sun'?(r()<.5?'#ffd34e':'#f5ad28'):(r()<.5?'#e980a0':'#ffc1d2')}));function frame(){v.drawImage(stat,0,0);bits.forEach(p=>{if(!prefersReduced){p.x+=p.vx;p.y+=p.vy;if(p.y>H){p.y=-2;p.x=Math.random()*W}}v.fillStyle=p.c;v.fillRect(Math.round(p.x)*CELL,Math.round(p.y)*CELL,CELL*p.s-1,CELL*p.s-1)});if(!prefersReduced)requestAnimationFrame(frame)}frame();return()=>makeBouquet(canvas,type,Math.floor(Math.random()*9000)+1000)}
+let refreshSun=makeBouquet(document.getElementById('sunCanvas'),'sun',2026),refreshRose=makeBouquet(document.getElementById('roseCanvas'),'rose',2027);document.getElementById('newSun').addEventListener('click',()=>{refreshSun=refreshSun()});document.getElementById('newRose').addEventListener('click',()=>{refreshRose=refreshRose()});
+</script>
+</body>
+</html>
